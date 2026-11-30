@@ -459,4 +459,5 @@ jobs:
           node tools/check_gang_icons.cjs
           node tools/check_stripky.cjs
           node tools/check_bestiar.cjs
+          node tools/check_sp_highlight.cjs
           node tools/check_mobile.cjs

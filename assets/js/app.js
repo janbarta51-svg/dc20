@@ -132,7 +132,6 @@
     {id:'hp',terms:['Health Points','HP'],title:'Health Points (HP)',en:'Your life total. Starting maximum HP = Class HP + Might + any Ancestry HP. At half HP you are Bloodied; at one quarter you are Well-Bloodied.',cs:'Tvoje životy. Startovní maximum HP = HP z classy + Might + případné HP z Ancestry. Na polovině HP jsi Bloodied, na čtvrtině Well-Bloodied.'},
     {id:'ap',terms:['Action Points','AP'],title:'Action Points (AP)',en:'You normally have a maximum of 4 AP. Spend them on Actions and Reactions; spent AP is not available again until it is regained.',cs:'Běžně máš maximum 4 AP. Utrácíš je za Actions a Reactions; utracené AP nejsou znovu dostupné, dokud se neobnoví.'},
     {id:'mp',terms:['Mana Points','MP'],title:'Mana Points (MP)',en:'The resource used by spells and other MP Effects. A spellcaster regains all spent MP after a Long Rest. MP spent on one effect cannot exceed your Mana Spend Limit.',cs:'Zdroj pro spelly a další MP Effects. Spellcaster obnoví všechna utracená MP po Long Restu. Na jeden efekt nesmíš utratit víc MP než dovoluje Mana Spend Limit.'},
-    {id:'sp',terms:['Stamina Points','SP'],title:'Stamina Points (SP)',en:'The martial resource used for Maneuvers and other SP Effects. You regain all spent SP when Combat ends and after a Short Rest; classes can also have their own in-combat Stamina Regen.',cs:'Martial zdroj pro Maneuvers a další SP Effects. Všechna utracená SP obnovíš po skončení Combat a po Short Restu; classy mohou mít navíc vlastní Stamina Regen během boje.'},
     {id:'cm',terms:['Combat Mastery','CM'],title:'Combat Mastery (CM)',en:'Your general combat experience: half your character level, rounded up. It contributes to Attack Checks, Spell Checks, PD, AD, Saves and Save DC.',cs:'Tvoje obecná bojová zkušenost: polovina levelu postavy, zaokrouhlená nahoru. Přidává se k Attack Checks, Spell Checks, PD, AD, Saves a Save DC.'},
     {id:'prime',terms:['Prime Modifier'],title:'Prime Modifier',en:'Equal to your highest Attribute. It is used in many core combat formulas, including Attack, Spell and Martial Checks.',cs:'Je roven tvému nejvyššímu Attribute. Používá se v mnoha základních bojových výpočtech, například Attack, Spell a Martial Checks.'},
     {id:'msl',terms:['Mana Spend Limit','MSL'],title:'Mana Spend Limit (MSL)',en:'Maximum MP you can spend on a single MP Effect, including Spell Enhancements. It equals your Combat Mastery.',cs:'Maximum MP, které můžeš utratit na jeden MP Effect včetně Spell Enhancements. Je rovno Combat Mastery.'},
@@ -267,7 +266,6 @@
     {id:'physicalsave',terms:['Physical Saves','Physical Save'],title:'Physical Save',en:'A Save tied to physical resilience or mobility. Specific effects may call for Might or Agility Saves instead.',cs:'Save spojený s fyzickou odolností nebo pohybem. Konkrétní efekty mohou místo toho vyžadovat Might nebo Agility Save.'},
     {id:'mentalsave',terms:['Mental Saves','Mental Save'],title:'Mental Save',en:'A Save tied to mental resilience. Specific effects may call for Intelligence or Charisma Saves instead.',cs:'Save spojený s mentální odolností. Konkrétní efekty mohou místo toho vyžadovat Intelligence nebo Charisma Save.'},
     {id:'mpeffect',terms:['MP Effects','MP Effect'],title:'MP Effect',en:'Any ability or effect that costs MP, including Spells, Class Features, and Talents.',cs:'Jakákoli schopnost nebo efekt, který stojí MP, včetně Spellů, Class Features a Talentů.'},
-    {id:'speffect',terms:['SP Effects','SP Effect'],title:'SP Effect',en:'Any ability or effect that costs SP, including Maneuvers, Class Features, and Talents.',cs:'Jakákoli schopnost nebo efekt, který stojí SP, včetně Maneuvers, Class Features a Talentů.'},
     {id:'spell-enh',terms:['Spell Enhancements','Spell Enhancement'],title:'Spell Enhancement',en:'An optional increase or modification to a Spell paid for with additional AP and/or MP, subject to the spell and your Mana Spend Limit.',cs:'Volitelné posílení nebo úprava Spellu placená dalšími AP a/nebo MP podle pravidel spellu a Mana Spend Limitu.'},
     {id:'maneuver-enh',terms:['Maneuver Enhancements','Maneuver Enhancement'],title:'Maneuver Enhancement',en:'An optional upgrade specific to a Maneuver, usually paid with additional AP or SP.',cs:'Volitelné vylepšení konkrétního Maneuveru, obvykle placené dalšími AP nebo SP.'},
     {id:'martial-enh',terms:['Martial Enhancements','Martial Enhancement'],title:'Martial Enhancement',en:'A general enhancement available to Martial Attacks, such as extra damage, range, or Daze, paid before the Attack Check.',cs:'Obecné vylepšení Martial Attacku, například více damage, range nebo Daze, placené před Attack Checkem.'},
@@ -278,7 +276,11 @@
   );
   const GLOSSARY_BY_ID = Object.fromEntries(GLOSSARY.map(x=>[x.id,x]));
   const GLOSSARY_ALIAS = new Map();
-  GLOSSARY.forEach(entry=>entry.terms.forEach(term=>GLOSSARY_ALIAS.set(term.toLowerCase(),entry)));
+  // Never auto-highlight SP (or phrases containing SP) anywhere in rendered text.
+  // HP, MP and all other glossary tooltips remain available.
+  GLOSSARY.forEach(entry=>entry.terms
+    .filter(term=>!/(^|\W)SP(\W|$)/i.test(term))
+    .forEach(term=>GLOSSARY_ALIAS.set(term.toLowerCase(),entry)));
   const GLOSSARY_TERMS = [...GLOSSARY_ALIAS.keys()].sort((a,b)=>b.length-a.length);
   const regexEscape = x => String(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const GLOSSARY_RE = new RegExp(`\\b(${GLOSSARY_TERMS.map(regexEscape).join('|')})\\b`,'gi');
@@ -1170,7 +1172,7 @@
   setTimeout(()=>splash?.remove(),splashDelay+650);
 
   // Keep the loaded build version in sync with version.json on each release.
-  const APP_VERSION='2026.11.12.1';
+  const APP_VERSION='2026.11.30.1';
   let updatePromptShown=false;
   let reloadingForUpdate=false;
 

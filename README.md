@@ -68,3 +68,9 @@ Projekt je připravený pro GitHub Pages a doménu `dc20.honzanacestach.cz` pře
 
 ## Archivované stránky tříd
 Záložky **Cleric, Champion, Bard a Summoner** nejsou aktivní ani dostupné přes původní odkazy, ale skripty, pravidla, obrázky a PDF zůstaly zachované. Jednoduchý postup obnovení: [docs/RESTORE_CLASS_PAGES.md](docs/RESTORE_CLASS_PAGES.md).
+
+## Formátování SP
+Zkratka **SP** a spojení jako **SP Effect** jsou na všech stránkách zobrazována jako běžný text.
+Automatické zvýrazňování a vysvětlující tlačítka se pro tato spojení nevytvářejí.
+Ostatní pojmy slovníčku (například HP a MP) a běžné formátování textů v CMS zůstávají zachované.
+Regresní kontrola: `tools/check_sp_highlight.cjs`.

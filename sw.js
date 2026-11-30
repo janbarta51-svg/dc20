@@ -1,4 +1,4 @@
-const CACHE='gangsterka-dc20-v31';
+const CACHE='gangsterka-dc20-v32';
 
 const CMS_PATHS=[
   './content/gangcyklopedie.json',
