@@ -158,6 +158,20 @@
           "image": "/assets/uploads/eb0ee16b-2fcc-438b-8cfb-6d914679eea0.png"
         }
       ]
+    },
+    {
+      "name": "Purgatorito",
+      "characters": [
+        {
+          "name": "Soudce Ramiro",
+          "description": "."
+        },
+        {
+          "name": "Teodoro ash Cantal",
+          "description": "Velevážený konfesor Purgatorita.",
+          "image": "/assets/uploads/0d1cfbf8e94b47a00b4312adc4c96e9e.jpg"
+        }
+      ]
     }
   ]
 }
