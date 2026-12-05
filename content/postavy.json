@@ -178,6 +178,16 @@
           "image": "/assets/uploads/0d1cfbf8e94b47a00b4312adc4c96e9e.jpg"
         }
       ]
+    },
+    {
+      "name": "Kombrikola",
+      "characters": [
+        {
+          "name": "\"Otec\"",
+          "description": "Otrhaný chlápek, se kterým se jedná, když máš kšefty s Kombrikolou.",
+          "image": "/assets/uploads/d9e885a91e7bd44f8e4ed3a954002b8e.jpg"
+        }
+      ]
     }
   ]
 }
