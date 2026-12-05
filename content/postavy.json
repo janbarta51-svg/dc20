@@ -196,6 +196,11 @@
           "name": "Raidadon Reggie",
           "description": "Zkušený, úspěšný pirát s obrovským egem a ambicemi.  \n  \nDlouhý plnovous, pirátské oblečení a kapitánský klobouk.  \n  \nProvokatér, buran a krvežíznivý nájezdník.",
           "image": "/assets/uploads/861307518-1738164627252486-6829399655381374862-n.jpg"
+        },
+        {
+          "name": "Runnadon Rupert",
+          "description": "Nejstarší z bratrů donů. Zkušený byznysmen a vyjednavač.  \n  \nNeukvapený, vypočítavý.  \n  \nDalo by se říci, že jeho dobrý obchodní vztah s Bogdanem přerostl ve vzájemný respekt, ne-li dokonce v přátelství.",
+          "image": "/assets/uploads/2f48f819c372780d6dff101d3122df93.jpg"
         }
       ]
     }
